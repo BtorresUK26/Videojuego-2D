@@ -953,6 +953,7 @@ GameObject:
   - component: {fileID: 625822284}
   - component: {fileID: 625822282}
   - component: {fileID: 625822288}
+  - component: {fileID: 625822289}
   m_Layer: 0
   m_Name: Jugador
   m_TagString: Player
@@ -979,6 +980,9 @@ MonoBehaviour:
   capaSuelo:
     serializedVersion: 2
     m_Bits: 8
+  audioSalto: {fileID: 625822289}
+  sonidoSalto: {fileID: 8300000, guid: 4ea89465b434d9c47b16fb36957911fe, type: 3}
+  sonidoChoque: {fileID: 0}
 --- !u!61 &625822284
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1132,6 +1136,104 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mensajeDerrota: {fileID: 370124064}
+  sonidoChoque: {fileID: 8300000, guid: e60d26380c0637f44bf37b448bf436f9, type: 3}
+  volumenChoque: 1
+--- !u!82 &625822289
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625822281}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &689981522
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199,6 +1301,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mensajeDerrota: {fileID: 370124064}
+  sonidoChoque: {fileID: 0}
+  volumenChoque: 1
 --- !u!1 &690876716
 GameObject:
   m_ObjectHideFlags: 0
@@ -1256,7 +1360,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Siguiente Nivel
+  m_text: 'Siguiente Nivel!
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1391,7 +1497,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Nivel Superado!!!
+  m_text: 'Nivel Superado!
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1743,7 +1851,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mensajeVictoria: {fileID: 977796905}
   botonSiguienteNivel: {fileID: 465956207}
+  pantallaFinal: {fileID: 0}
+  sonidoVictoria: {fileID: 8300000, guid: 29441759c56066442897d060595db104, type: 3}
+  volumenVictoria: 1.5
   siguienteNivel: Nivel2
+  esUltimoNivel: 0
 --- !u!1 &1551454760
 GameObject:
   m_ObjectHideFlags: 0
@@ -1886,7 +1998,7 @@ GameObject:
   - component: {fileID: 1754789938}
   - component: {fileID: 1754789937}
   - component: {fileID: 1754789936}
-  - component: {fileID: 1754789935}
+  - component: {fileID: 1754789939}
   m_Layer: 5
   m_Name: BotonReintentar
   m_TagString: Untagged
@@ -1914,18 +2026,6 @@ RectTransform:
   m_AnchoredPosition: {x: -338, y: 213}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1754789935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1754789933}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24330a6bd913ef94782e6fd369c9e87b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1754789936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1970,7 +2070,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1754789935}
+      - m_Target: {fileID: 1754789939}
         m_TargetAssemblyTypeName: ReiniciarNivel, Assembly-CSharp
         m_MethodName: Reiniciar
         m_Mode: 1
@@ -2020,6 +2120,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1754789933}
   m_CullTransparentMesh: 1
+--- !u!114 &1754789939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754789933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0fe2584e78f32e45a40d622b39fd8be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2014702967
 GameObject:
   m_ObjectHideFlags: 0

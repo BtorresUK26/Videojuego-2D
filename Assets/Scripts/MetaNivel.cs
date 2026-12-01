@@ -4,23 +4,34 @@ using UnityEngine.SceneManagement;
 
 public class MetaNivel : MonoBehaviour
 {
+    [Header("Victoria")]
     public GameObject mensajeVictoria;
     public GameObject botonSiguienteNivel;
+    public GameObject pantallaFinal;
+
+    [Header("Sonido de victoria")]
+    public AudioClip sonidoVictoria;
+    public float volumenVictoria = 1f;
 
     public string siguienteNivel = "Nivel2";
+    public bool esUltimoNivel = false;
 
     private bool nivelTerminado = false;
 
     void Start()
     {
-        mensajeVictoria.SetActive(false);
-        botonSiguienteNivel.SetActive(false);
+        if (mensajeVictoria != null)
+            mensajeVictoria.SetActive(false);
+
+        if (botonSiguienteNivel != null)
+            botonSiguienteNivel.SetActive(false);
+
+        if (pantallaFinal != null)
+            pantallaFinal.SetActive(false);
     }
 
     void OnTriggerEnter2D(Collider2D otro)
     {
-        Debug.Log("¡Algo tocó la meta!: " + otro.name);
-
         if (nivelTerminado)
             return;
 
@@ -28,11 +39,17 @@ public class MetaNivel : MonoBehaviour
         {
             nivelTerminado = true;
 
-            Debug.Log("¡Nivel terminado!");
+            // Reproducir sonido de victoria
+            if (sonidoVictoria != null)
+            {
+                AudioSource.PlayClipAtPoint(
+                    sonidoVictoria,
+                    transform.position,
+                    volumenVictoria
+                );
+            }
 
-            mensajeVictoria.SetActive(true);
-            botonSiguienteNivel.SetActive(true);
-
+            // Detener al jugador
             Rigidbody2D rb = otro.GetComponentInParent<Rigidbody2D>();
 
             if (rb != null)
@@ -40,11 +57,30 @@ public class MetaNivel : MonoBehaviour
                 rb.velocity = Vector2.zero;
                 rb.simulated = false;
             }
+
+            if (esUltimoNivel)
+            {
+                if (pantallaFinal != null)
+                    pantallaFinal.SetActive(true);
+            }
+            else
+            {
+                if (mensajeVictoria != null)
+                    mensajeVictoria.SetActive(true);
+
+                if (botonSiguienteNivel != null)
+                    botonSiguienteNivel.SetActive(true);
+            }
         }
     }
 
     public void CargarSiguienteNivel()
     {
         SceneManager.LoadScene(siguienteNivel);
+    }
+
+    public void CargarMenuPrincipal()
+    {
+        SceneManager.LoadScene("MenuPrincipal");
     }
 }

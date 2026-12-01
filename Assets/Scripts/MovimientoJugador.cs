@@ -1,5 +1,4 @@
 
-
 using UnityEngine;
 
 public class MovimientoJugador : MonoBehaviour
@@ -12,6 +11,13 @@ public class MovimientoJugador : MonoBehaviour
     public Transform detectorSuelo;
     public float radioDeteccion = 0.2f;
     public LayerMask capaSuelo;
+
+    [Header("Sonido de salto")]
+    public AudioSource audioSalto;
+    public AudioClip sonidoSalto;
+
+    [Header("Sonido de choque")]
+    public AudioClip sonidoChoque;
 
     private Rigidbody2D rb;
     private float movimiento;
@@ -38,6 +44,11 @@ public class MovimientoJugador : MonoBehaviour
                 rb.velocity.x,
                 fuerzaSalto
             );
+
+            if (audioSalto != null && sonidoSalto != null)
+            {
+                audioSalto.PlayOneShot(sonidoSalto);
+            }
         }
     }
 
@@ -47,6 +58,17 @@ public class MovimientoJugador : MonoBehaviour
             movimiento * velocidad,
             rb.velocity.y
         );
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Peligro"))
+        {
+            if (audioSalto != null && sonidoChoque != null)
+            {
+                audioSalto.PlayOneShot(sonidoChoque);
+            }
+        }
     }
 
     void OnDrawGizmosSelected()
@@ -61,4 +83,3 @@ public class MovimientoJugador : MonoBehaviour
         }
     }
 }
-
